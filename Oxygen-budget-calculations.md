@@ -4,7 +4,7 @@ The closure of the oxygen budget means that the oxygen tendency is equal to the 
 
 The diagnostics are written with the correct sign such that you can do a direct comparison between the tendency term and the sum of the fluxes as output by model. Below is a table with the variable name in the model, the corresponding term in the oxygen conservation equation, the process the term represents, and the conditions for the term to be included in the budget. 
 
-<img width="1723" height="838" alt="image" src="https://github.com/user-attachments/assets/e26427b8-e51c-4a79-9efb-f61666bfac48" />
+<img src="https://github.com/user-attachments/assets/e26427b8-e51c-4a79-9efb-f61666bfac48">
 
 The oxygen conservation equation is
 
