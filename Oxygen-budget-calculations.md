@@ -1,4 +1,4 @@
-The closure of the oxygen budget means that the oxygen tendency is equal to the sum of the oxygen fluxes (within a certain tolerance-- a difference of five orders of magnitude or less compared to the budget terms is acceptable). Here, I'm describing the oxygen budget in terms of oxygen _content_, not concentration. Some of this is adapted from Mathieu Poupon's presentation on O2 budgets. 
+The closure of the oxygen budget means that the oxygen tendency is equal to the sum of the oxygen fluxes (within a certain tolerance-- a difference of five orders of magnitude or less compared to the budget terms is acceptable). Here, I'm describing the oxygen budget in terms of oxygen _content_, not concentration.
 
 **Oxygen conservation equation**
 
@@ -22,3 +22,5 @@ fluxes = (ds.o2_advection_xy + ds.o2h_tendency_vert_remap + ds.o2_diffusion_xy +
 diff = tend - fluxes # should be 5 orders of magnitude lower than budget terms
 ```
 Note that the vertical advection term is called the "vert_remap" term because MOM6 works in ALE vertical coordinates, so rather than an explicit vertical velocity to advect oxygen into different layers, oxygen is 'advected' via the remapping of the vertical layers at each time step. 
+
+The biological term `jo2` only represents biological source/sinks of oxygen directly within the water column. Both air-sea fluxes and bottom sediment fluxes are included via the diffusion term. 
