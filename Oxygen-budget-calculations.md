@@ -21,6 +21,13 @@ tend = ds.o2h_tendency
 fluxes = (ds.o2_advection_xy + ds.o2h_tendency_vert_remap + ds.o2_diffusion_xy + ds.o2_vdiffuse_impl + ds.jo2/rho0) # since jo2 in units [mol/m^2/s]
 diff = tend - fluxes # should be 5 orders of magnitude lower than budget terms
 ```
+where `ds` is the model output loaded as an xarray dataset.
+
 Note that the vertical advection term is called the "vert_remap" term because MOM6 works in ALE vertical coordinates, so rather than an explicit vertical velocity to advect oxygen into different layers, oxygen is 'advected' via the remapping of the vertical layers at each time step. 
 
-The biological term `jo2` only represents biological source/sinks of oxygen directly within the water column. Both air-sea fluxes and bottom sediment fluxes are included via the diffusion term. 
+The biological term `jo2` only represents biological source/sinks of oxygen directly within the water column. Both air-sea fluxes and bottom sediment fluxes are included via the implicit diffusion term. In order to isolate the sediment flux term, we should add `o2_btf` to the diag table. The budget will still close in the same way: 
+```
+o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_vdiffuse_impl + jo2/1035
+o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_vdiffuse_impl - o2_btf/1035 + (jo2/1035 + o2_btf/1035)
+```
+The terms in parentheses in the second row specify the biological source/sinks of oxygen, but the sediment oxygen flux must also be subtracted from the implicit diffusion term to preserve budget closure. Even though we are essentially adding by zero, the second row more clearly partitions the physical and biological drivers of the oxygen content tendency. 
