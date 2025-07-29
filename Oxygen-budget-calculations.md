@@ -10,7 +10,7 @@ where $\kappa_H$ and $\kappa_V$ represent the horizontal and vertical diffusivit
 
 **Necessary diagnostics**
 
-The diagnostics are written with the correct sign such that you can do a direct comparison between the tendency term and the sum of the fluxes as output by model. Below is a table with the variable name in the model, the corresponding term in the oxygen conservation equation, the process the term represents, and the conditions for the term to be included in the budget. 
+The diagnostics are written with the correct sign such that you can compare the tendency term to the sum of the fluxes as output by model. Below is a table with the variable name in the model, the corresponding term in the oxygen conservation equation, the process the term represents, and the conditions for the term to be included in the budget. The rows highlighted in red indicate terms for which the use cases have not been met in the NWA12 configuration, meaning we do not need those terms for budget closure.
 
 <img src="https://github.com/user-attachments/assets/ac1858e9-e528-4f8f-8ac7-ca846abe524b" width="1000">
 
@@ -31,3 +31,5 @@ o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_
 o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_vdiffuse_impl - o2_btf/1035 + (jo2/1035 + o2_btf/1035)
 ```
 The terms in parentheses in the second row specify the biological source/sinks of oxygen, but the sediment oxygen flux must also be subtracted from the implicit diffusion term to preserve budget closure. Even though we are essentially adding by zero, the second row more clearly partitions the physical and biological drivers of the oxygen content tendency. 
+
+We can also isolate the air-sea o2 flux term in a similar fashion using the output `o2_stf`. However, since we are interested here in separating the physical and biological oxygen fluxes, we can leave the air-sea flux as part of the diffusion term. 
