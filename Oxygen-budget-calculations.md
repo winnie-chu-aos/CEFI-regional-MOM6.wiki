@@ -40,6 +40,6 @@ We can also isolate the air-sea o2 flux term in a similar fashion using the outp
 
 Based on a recent pull request ([NOAA-CEFI-Regional-Ocean-Modeling/ocean_BGC#133](https://github.com/NOAA-CEFI-Regional-Ocean-Modeling/ocean_BGC/pull/133.), some diagnostics, including `jo2` and `o2_boundary_forcing_tend`, have had their units changed from [mol/m$`^2`$/s] to [mol/kg/s]. This means that instead of a layer-integrated flux, these fluxes have to be manually integrated over a z* layer, i.e.,
 ```
-o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_vdiffuse_impl + jo2*h
+o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_vdiffuse_impl + jo2*vert_remap_h
 ```
-where `h` is the layer thickness. 
+where `vert_remap_h` is the layer thickness after the vertical grid remapping (ALE). 
