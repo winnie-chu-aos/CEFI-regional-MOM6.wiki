@@ -14,6 +14,8 @@ The diagnostics are written with the correct sign such that you can compare the 
 
 <img src="https://github.com/user-attachments/assets/ac1858e9-e528-4f8f-8ac7-ca846abe524b" width="1000">
 
+**Old budget closure**
+
 In terms of model output, the budget can be closed as:
 ```
 rho0 = 1035 #reference density, [kg/m^3]
@@ -33,3 +35,11 @@ o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_
 The terms in parentheses in the second row specify the biological source/sinks of oxygen, but the sediment oxygen flux must also be subtracted from the implicit diffusion term to preserve budget closure. Even though we are essentially adding by zero, the second row more clearly partitions the physical and biological drivers of the oxygen content tendency. 
 
 We can also isolate the air-sea o2 flux term in a similar fashion using the output `o2_stf`. However, since we are interested here in separating the physical and biological oxygen fluxes, we can leave the air-sea flux as part of the diffusion term. 
+
+**Updated budget closure**
+
+Based on a recent pull request ([NOAA-CEFI-Regional-Ocean-Modeling/ocean_BGC#133](https://github.com/NOAA-CEFI-Regional-Ocean-Modeling/ocean_BGC/pull/133.), some diagnostics, including `jo2` and `o2_boundary_forcing_tend`, have had their units changed from [mol/m$`^2`$/s] to [mol/kg/s]. This means that instead of a layer-integrated flux, these fluxes have to be manually integrated over a z* layer, i.e.,
+```
+o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_vdiffuse_impl + jo2*h
+```
+where `h` is the layer thickness. 
