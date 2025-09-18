@@ -26,3 +26,11 @@ We add the calculations to `generic_COBALT.F90`
 call g_tracer_set_values(tracer_list,'o2b',  'btf', -1.0*cobalt%b_o2  ,isd,jsd) ! Line 5433
 call g_tracer_get_pointer(tracer_list,'o2b'     ,'field',cobalt%o2b     )       ! Line 5477
 ```
+
+**Send diagnostic back to mediator**
+Modifying `cobalt_send_diag.F90`:
+```
+call g_tracer_get_pointer(tracer_list,'o2b'     ,'field',cobalt%o2b     )       ! Line 103
+used = g_send_data(cobalt%id_o2b, cobalt%o2b(:,:,:,tau), &
+model_time, rmask = grid_tmask(:,:,:), is_in=isc, js_in=jsc,ks_in=1,ie_in=iec, je_in=jec,ke_in=nk) ! Line 1194
+```
