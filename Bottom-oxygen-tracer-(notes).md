@@ -9,8 +9,8 @@ id_o2b           = -1,       &
 
 Registered the diagnostic in `cobalt_reg_diag.F90` (Lines 2404-2406):
 ```
-vardesc_temp = vardesc("o2b","Bottom Oxygen Tracker",'h','1','s','mol kg-1','f')
-    cobalt%id_o2b = register_diag_field(package_name, vardesc_temp%name, axes(1:2),&
+vardesc_temp = vardesc("o2b","Bottom Oxygen Tracker",'h','L','s','mol kg-1','f')
+    cobalt%id_o2b = register_diag_field(package_name, vardesc_temp%name, axes(1:3),&
          init_time, vardesc_temp%longname,vardesc_temp%units, missing_value = missing_value1)
 ```
 
@@ -19,7 +19,7 @@ In `cobalt_types.F90` (Line 972)
 ```
 o2b, &
 ```
-taking care to add it under the heading `real, dimension(:,:,:,:), pointer :: &` since it has 4 dimensions.
+taking care to add it under the heading `real, dimension(:,:,:), ALLOCATABLE ::  &` since it has 4 dimensions.
 
 We add the calculations to `generic_COBALT.F90`
 ```
@@ -28,9 +28,31 @@ call g_tracer_get_pointer(tracer_list,'o2b'     ,'field',cobalt%o2b     )       
 ```
 
 **Send diagnostic back to mediator**
+
 Modifying `cobalt_send_diag.F90`:
 ```
 call g_tracer_get_pointer(tracer_list,'o2b'     ,'field',cobalt%o2b     )       ! Line 103
-used = g_send_data(cobalt%id_o2b, cobalt%o2b(:,:,:,tau), &
-model_time, rmask = grid_tmask(:,:,:), is_in=isc, js_in=jsc,ks_in=1,ie_in=iec, je_in=jec,ke_in=nk) ! Line 1194
+used = g_send_data(cobalt%id_o2b, cobalt%o2b, &
+            model_time, rmask = grid_tmask(:,:,:), is_in=isc, js_in=jsc,ks_in=1,ie_in=iec, je_in=jec,ke_in=nk)
+```
+
+**Adding a new prognostic tracer**
+
+Modify the tracer list in `generic_COBALT.F90`:
+```
+call g_tracer_add(tracer_list,package_name,                            &
+         name       = 'o2test',                                        &
+         longname   = 'Bottom oxygen tracker',                         &
+         units      = 'mol/kg',                                        &
+         prog       = .true.,                                          &
+         flux_runoff= .false.,                                         &
+         flux_param = (/ 1.0e-3 /),                                    &
+         flux_gas   = .true.,                                          &
+         flux_gas_name  = 'o2_flux',                                   &
+         flux_gas_type  = 'air_sea_gas_flux_generic',                  &
+         flux_gas_molwt = WTMO2,                                       &
+         flux_gas_param = (/ as_coeff_cobalt, 9.7561e-06 /),           &
+         flux_gas_restart_file  = 'ocean_cobalt_airsea_flux.res.nc',   &
+         flux_bottom= .true.             )
+```
 ```
