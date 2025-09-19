@@ -79,3 +79,11 @@ ds["dz_o2test_segment_003"] = xr.zeros_like(ds.dz_o2_segment_003)
 
 ds.to_netcdf("/CEFI-regional-MOM6/exps/NWA12.COBALT/INPUT/bgc_woa_btmo2.nc")
 ```
+Without this step, we get a fatal error `FATAL from PE   329:  Unable to open OBC file INPUT/obgc_obc.nc` because the model is looking for IC for `o2test` from a file that doesn't exist.
+
+We must also modify `field_table` so that the model knows where to find the new IC file:
+```
+o2test_obc_src_file_name = bgc_woa_btmo2.nc
+o2test_obc_lfac_in = 0.03
+o2test_obc_lfac_out = 1.0
+```
