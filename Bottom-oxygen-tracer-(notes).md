@@ -65,4 +65,17 @@ Next, add these lines in `generic_COBALT.F90` to modify the tracer:
 call g_tracer_get_pointer(tracer_list,'o2test'     ,'field',cobalt%p_o2test     )
 call g_tracer_set_values(tracer_list,'o2test',  'btf', -1.0*cobalt%b_o2  ,isd,jsd) ! sediment fluxes add to o2test
 ```
-We must also add the initial conditions to some forcing file. Since this is a tracker for the bottom oxygen, we can initalize with 0 everywhere, modifying the `bgc_woa.nc` file where the o2 initial conditions are stored. (We know which file is responsible for initialization based on `field_table`.)
+
+We must also add the initial conditions to some forcing file. Since this is a tracker for the bottom oxygen, we can initalize with 0 everywhere, modifying the `bgc_woa.nc` file where the o2 initial conditions are stored. (We know which file is responsible for initialization based on `field_table`.) In Python, we modify and export a new IC file called `bgc_woa_btmo2.nc`:
+```
+ds = xr.open_dataset("/CEFI-regional-MOM6/exps/datasets/nwa12_input/bgc_woa.nc")
+
+ds["o2test_segment_001"] = xr.zeros_like(ds.o2_segment_001)
+ds["dz_o2test_segment_001"] = xr.zeros_like(ds.dz_o2_segment_001)
+ds["o2test_segment_002"] = xr.zeros_like(ds.o2_segment_002)
+ds["dz_o2test_segment_002"] = xr.zeros_like(ds.dz_o2_segment_002)
+ds["o2test_segment_003"] = xr.zeros_like(ds.o2_segment_003)
+ds["dz_o2test_segment_003"] = xr.zeros_like(ds.dz_o2_segment_003)
+
+ds.to_netcdf("/CEFI-regional-MOM6/exps/NWA12.COBALT/INPUT/bgc_woa_btmo2.nc")
+```
