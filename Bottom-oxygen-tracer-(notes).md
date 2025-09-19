@@ -55,4 +55,13 @@ call g_tracer_add(tracer_list,package_name,                            &
          flux_gas_restart_file  = 'ocean_cobalt_airsea_flux.res.nc',   &
          flux_bottom= .true.             )
 ```
+and log this tracer in `cobalt_types.F90` under `real, dimension(:,:,:,:), pointer :: &`
+```
+p_o2test,&
+```
+
+Next, add these lines in `generic_COBALT.F90` to modify the tracer:
+```
+call g_tracer_get_pointer(tracer_list,'o2test'     ,'field',cobalt%p_o2test     )
+call g_tracer_set_values(tracer_list,'o2test',  'btf', -1.0*cobalt%b_o2  ,isd,jsd) ! sediment fluxes add to o2test
 ```
