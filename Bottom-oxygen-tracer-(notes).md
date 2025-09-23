@@ -87,3 +87,4 @@ o2test_obc_src_file_name = bgc_woa_btmo2.nc
 o2test_obc_lfac_in = 0.03
 o2test_obc_lfac_out = 1.0
 ```
+Also, refer to [PR#145](https://github.com/NOAA-CEFI-Regional-Ocean-Modeling/ocean_BGC/pull/145#issuecomment-2970627062) for more details on how to initialize a tracer field.
