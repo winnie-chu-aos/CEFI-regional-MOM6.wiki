@@ -69,6 +69,7 @@ call g_tracer_set_values(tracer_list,'o2test',  'btf', -1.0*cobalt%b_o2  ,isd,js
 We must also add the initial conditions to some forcing file. Since this is a tracker for the bottom oxygen, we can initalize with 0 everywhere by modifying the `field_table`:
 ```
 o2test_requires_restart = f
+o2test_obc_has = false
 o2test_obc_src_file_name = bgc_woa.nc
 o2test_obc_lfac_in = 0.03
 o2test_obc_lfac_out = 1.0
