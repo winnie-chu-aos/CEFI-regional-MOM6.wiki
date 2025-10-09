@@ -75,17 +75,3 @@ o2test_obc_lfac_in = 0.03
 o2test_obc_lfac_out = 1.0
 ```
 taking care to remove the `o2test_requires_restart` line when we do another restart so that the model does not reinitialize `o2test` each time. Refer to [PR#145](https://github.com/NOAA-CEFI-Regional-Ocean-Modeling/ocean_BGC/pull/145#issuecomment-2970627062) for more details on how to initialize a tracer field.
-
-We must also modify the boundary condition file `bgc_woa.nc` to include our new variable. This can be done in Python:
-```
-data_path = '/CEFI-regional-MOM6/exps/NWA12.COBALT/INPUT/bgc_woa.nc'
-BC = xr.open_dataset(data_path,chunks='auto')
-
-# adding in transects
-BC['o2test_segment_001'] = xr.zeros_like(BC.o2_segment_001) # make values of o2test = 0
-BC['o2test_segment_002'] = xr.zeros_like(BC.o2_segment_002)
-BC['o2test_segment_003'] = xr.zeros_like(BC.o2_segment_003)
-BC['dz_o2test_segment_001'] = BC.dz_o2_segment_001.copy()   # dz is same as o2
-BC['dz_o2test_segment_002'] = BC.dz_o2_segment_002.copy()
-BC['dz_o2test_segment_003'] = BC.dz_o2_segment_003.copy()
-```
