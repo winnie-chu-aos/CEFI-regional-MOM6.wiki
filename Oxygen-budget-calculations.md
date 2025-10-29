@@ -6,7 +6,7 @@ The oxygen conservation equation is
 
 $$\frac{\partial(h\text{O}_2)}{\partial t} = -\vec{u}\cdot\nabla_H(h\text{O}_2) - w\frac{\partial(h\text{O}_2)}{\partial z} + h\kappa_H\nabla_H(\text{O}_2) + h\frac{\partial}{\partial z}\left(\kappa_V\frac{\partial \text{O}_2}{\partial z}\right) + \text{bio source/sink}$$
 
-where $\kappa_H$ and $\kappa_V$ represent the horizontal and vertical diffusivities, respectively. 
+where $\kappa_H$ and $\kappa_V$ represent the horizontal and vertical diffusivities, respectively. We can keep the thickness $h$ outside of the diffusion operator because there is no diffusion of thickness, only thickness advection in the model. 
 
 **Necessary diagnostics**
 
