@@ -43,3 +43,7 @@ Based on a recent pull request ([NOAA-CEFI-Regional-Ocean-Modeling/ocean_BGC#133
 o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_vdiffuse_impl + jo2*vert_remap_h
 ```
 where `vert_remap_h` is the layer thickness after the vertical grid remapping (ALE). 
+
+**Vertically-integrated budget**
+
+In the 3D version of the budget, the `vdiffuse_impl` term handles the boundary terms, but in the 2D vertically-integrated budget, we must manually add the bottom `o2_btf` and surface `o2_stf` fluxes, taking care to flip the sign of the bottom flux so that it is negative when oxygen is depleted by the sediments.
