@@ -66,6 +66,8 @@ call g_tracer_get_pointer(tracer_list,'o2test'     ,'field',cobalt%p_o2test     
 call g_tracer_set_values(tracer_list,'o2test',  'btf', -1.0*cobalt%b_o2  ,isd,jsd) ! sediment fluxes add to o2test
 ```
 
+Also need to send the variables via `cobalt_send_diag.F90`. 
+
 We must also add the initial conditions to some forcing file. Since this is a tracker for the bottom oxygen, we can initalize with 0 everywhere by modifying the `field_table`:
 ```
 o2test_requires_restart = f
