@@ -44,6 +44,30 @@ o2h_tendency = o2_advection_xy + o2h_tendency_vert_remap + o2_diffusion_xy + o2_
 ```
 where `vert_remap_h` is the layer thickness after the vertical grid remapping (ALE). 
 
+I've found that this results in a less closed budget (residual is 3 orders of magnitude rather than 5 smaller than flux terms), so see below for changes to fix. 
+
+**Reversing the updates**
+
+Because the budget closes poorly with the new non-layer-integrated fluxes, we can go into the source code and remultiply by `rho_dzt` to get the original units of [mol/m$^2$/s] for terms like `jo2`. 
+
+These changes can be made in `cobalt_send_diag.F90`, where
+```
+used = g_send_data(cobalt%id_jo2_plus_btm, cobalt%jo2_plus_btm, &
+model_time, rmask = grid_tmask, is_in=isc, js_in=jsc, ks_in=1,ie_in=iec, je_in=jec, ke_in=nk)
+used = g_send_data(cobalt%id_jo2, cobalt%jo2, &
+model_time, rmask = grid_tmask, is_in=isc, js_in=jsc, ks_in=1,ie_in=iec, je_in=jec, ke_in=nk)
+```
+is changed to 
+```
+used = g_send_data(cobalt%id_jo2_plus_btm, cobalt%jo2_plus_btm*rho_dzt, &
+model_time, rmask = grid_tmask, is_in=isc, js_in=jsc, ks_in=1,ie_in=iec, je_in=jec, ke_in=nk)
+used = g_send_data(cobalt%id_jo2, cobalt%jo2*rho_dzt, &
+model_time, rmask = grid_tmask, is_in=isc, js_in=jsc, ks_in=1,ie_in=iec, je_in=jec, ke_in=nk)
+```
+The key is that instead of logging `jo2` as-is, we multiply by the density `jo2*rho_dzt` to match the original code. For best practices, we could also go into `cobalt_reg_diag.F90` to change the unit labels on the terms, but I've left it for now. 
+
+Note that other variables remain the same, with units of [mol/kg/s], but they can be changed if needed, following the same steps.
+
 **Vertically-integrated budget**
 
 In the 3D version of the budget, the `vdiffuse_impl` term handles the boundary terms, but in the 2D vertically-integrated budget, we must manually add the bottom `o2_btf` and surface `o2_stf` fluxes, taking care to flip the sign of the bottom flux so that it is negative when oxygen is depleted by the sediments.
