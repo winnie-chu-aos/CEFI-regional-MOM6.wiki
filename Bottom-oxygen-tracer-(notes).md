@@ -60,19 +60,16 @@ call g_tracer_add(tracer_list,package_name,                        &
          !flux_gas_restart_file  = 'ocean_cobalt_airsea_flux.res.nc',   &
          flux_bottom= .true.             )  
 ```
-2) Get positive tracer concentrations
-```
-call g_tracer_get_values(tracer_list,'o2test','field',cobalt%f_o2test,isd,jsd,positive=.true.)
-```
-3) Sediment, coastal and ice dynamics
+2) Sediment, coastal and ice dynamics
 ```
 call g_tracer_set_values(tracer_list,'o2test','btf',-1.0*cobalt%b_o2,isd,jsd)
 ```
-4) Source/sink calculations
+3) Source/sink calculations
 ```
 call g_tracer_get_pointer(tracer_list,'o2test','field',cobalt%p_o2test)
 ```
-5) SUBROUTINE NAME="generic_COBALT_set_boundary_values"
+4) SUBROUTINE NAME="generic_COBALT_set_boundary_values"
+
 Add `o2test_field` to the end of this line.
 ```
 real, dimension(:,:,:,:), pointer :: o2_field,dic_field,po4_field,sio4_field,alk_field,di14c_field,nh4_field,o2test_field
@@ -97,11 +94,7 @@ call g_tracer_set_values(tracer_list,'o2test', 'alpha',o2test_alpha, isd,jsd)
 call g_tracer_set_values(tracer_list,'o2test', 'csurf',o2test_csurf, isd,jsd)
 call g_tracer_set_values(tracer_list,'o2test', 'sc_no',o2_sc_no, isd,jsd)
 ```
-6) subroutine user_allocate_arrays
-```
-allocate(cobalt%f_o2test(isd:ied, jsd:jed, 1:nk))         ; cobalt%f_o2test=0.0
-```
-7) subroutine user_deallocate_arrays
+5) subroutine user_deallocate_arrays
 ```
 deallocate(cobalt%f_o2test)
 ```
@@ -109,8 +102,6 @@ deallocate(cobalt%f_o2test)
 
 Under `real, dimension(:,:,:,:), pointer :: &`, log the `o2test` field and pointer:
 ```
-f_o2test,&
-...
 p_o2test,&
 ```
 
